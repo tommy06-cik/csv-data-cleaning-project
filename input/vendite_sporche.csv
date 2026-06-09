@@ -1,0 +1,33 @@
+id_ordine,nome_cliente,email,data_ordine,prodotto,categoria,quantita,prezzo_unitario,citta,metodo_pagamento
+1001,Mario Rossi,mario.rossi@email.it,2024-01-15,Cuffie Bluetooth,Elettronica,2,45.99,Milano,Carta di credito
+1002,giulia bianchi,giulia.b@gmail.com,15/01/2024,Tappetino Yoga,Sport,1,"22,50",Roma,paypal
+1003,LUCA FERRARI,,2024-01-16,Zaino Trekking,sport,3,78.00,TORINO,Bonifico
+1004,Anna Conti,anna.conti@libero.it,16-01-2024,Cuffie Bluetooth,Elettronica,2,45.99,Milano,Carta di credito
+1005,Marco Esposito,marco.esposito@gmail.com,2024/01/17,Libro Python,Libri,1,29.90,napoli ,Carta di Credito
+1001,Mario Rossi,mario.rossi@email.it,2024-01-15,Cuffie Bluetooth,Elettronica,2,45.99,Milano,Carta di credito
+1006,Sara Marino,sara.marino@yahoo.it,17/01/2024,Felpa Nike,Abbigliamento,,"65,00",Firenze,PayPal
+1007,GIUSEPPE RICCI,giuseppe.ricci@email.it,2024-01-18,Cavo USB-C,elettronica,5,8.50, Bologna ,carta di credito
+1008,francesca lombardi,,18/01/2024,Tappetino Yoga,Sport,0,22.50,Roma,Paypal
+1009,Roberto Gallo,roberto.gallo@gmail.com,32/13/2024,Libro Python,Libri,abc,29.90,Milano,Bonifico Bancario
+1010,Valentina Greco,valentina.greco@hotmail.it,19-01-2024,Scarpe Running,sport,1,"112,00",PALERMO,carta
+1011,Mario Rossi,mario.rossi@email.it,2024-01-15,Cuffie Bluetooth,Elettronica,2,45.99,Milano,Carta di credito
+1012,Elena Bruno,elena.bruno@gmail.com,20/01/2024,Felpa Nike,abbigliamento,2,65.00,Genova,PayPal
+1013,ANTONIO SERRA,,2024-01-20,Mouse Wireless,Elettronica,1,"34,90", torino,Bonifico
+1014,Chiara Fontana,chiara.fontana@libero.it,21/01/2024,Zaino Trekking,Sport,1,78.00,Bologna,Carta di Credito
+1015,davide moretti,davide.moretti@gmail.com,2024/01/21,Cavo USB-C,ELETTRONICA,10,8.50,Venezia,paypal
+1016,Silvia Costa,silvia.costa@email.it,22-01-2024,Libro JavaScript,Libri,1,34.90,Firenze,Carta di credito
+1017,MARCO ESPOSITO,marco.esposito@gmail.com,2024-01-22,Scarpe Running,Sport,1,112.00, Napoli,Carta di Credito
+1018,Alessio Mancini,,23/01/2024,Mouse Wireless,elettronica,,34.90,BOLOGNA,PayPal
+1007,GIUSEPPE RICCI,giuseppe.ricci@email.it,2024-01-18,Cavo USB-C,elettronica,5,8.50, Bologna ,carta di credito
+1019,Teresa Longo,teresa.longo@yahoo.it,2024-01-23,Felpa Nike,Abbigliamento,3,"65,00",Roma,bonifico bancario
+1020,Luigi Vitale,luigi.vitale@gmail.com,23-01-2024,Cuffie Bluetooth,Elettronica,1,45.99,Milano,carta
+1021,giulia bianchi,giulia.b@gmail.com,15/01/2024,Tappetino Yoga,Sport,1,"22,50",Roma,paypal
+1022,Carmen Russo,carmen.russo@libero.it,2024/01/24,Libro Python,Libri,2,29.90, FIRENZE ,Carta di Credito
+1023,STEFANO GALLI,,data_sconosciuta,Zaino Trekking,sport,0,78.00,Torino,Bonifico
+1024,Monica Ferrara,monica.ferrara@gmail.com,2024-01-25,Cavo USB-C,Elettronica,4,"8,50",venezia ,carta di credito
+1025,andrea palumbo,andrea.palumbo@hotmail.it,25/01/2024,Scarpe Running,SPORT,1,112.00,Palermo,Paypal
+1026,Roberta Riva,,2024/01/25,Mouse Wireless,Elettronica,2,34.90,Genova,PayPal
+1027,CARLO GUERRA,carlo.guerra@email.it,26-01-2024,Libro JavaScript,libri,abc,34.90, MILANO,carta di credito
+1028,Paola Ferri,paola.ferri@gmail.com,27/01/2024,Felpa Nike,Abbigliamento,1,65.00,Bologna,Bonifico Bancario
+1029,simone rizzo,simone.rizzo@libero.it,2024-01-27,Cuffie Bluetooth,elettronica,2,"45,99",ROMA,paypal
+1030,Beatrice Monti,beatrice.monti@gmail.com,28/01/2024,Tappetino Yoga,Sport,1,22.50,Firenze,Carta di credito
