@@ -1,163 +1,237 @@
-# Pulizia dati vendite e-commerce con Python
+# CSV Data Cleaning Project
 
-Progetto portfolio — Data Cleaning con pandas
+Python/Pandas project for cleaning messy CSV data, handling duplicates, inconsistent dates, missing values, formatting issues, and generating a clear cleaning report.
 
----
-
-## 1. Descrizione del progetto
-
-Questo progetto simula un caso reale di pulizia dati per un piccolo e-commerce italiano.
-Il dataset contiene 30 righe di ordini di vendita con numerosi problemi tipici dei dati reali:
-duplicati, formati inconsistenti, valori mancanti e dati non validi.
-
-Lo script Python legge il file grezzo, applica una serie di operazioni di pulizia e produce
-un dataset corretto insieme a un report testuale con le statistiche dell'intervento.
+> Progetto portfolio — Data Cleaning con Python e pandas.
 
 ---
 
-## 2. Obiettivo
+## Descrizione
 
-Trasformare un file CSV "sporco" e non affidabile in un dataset pulito, coerente e
-pronto per essere analizzato o caricato in un database.
+Questo progetto simula un caso realistico di pulizia dati per un piccolo e-commerce italiano.
+
+Il dataset contiene ordini di vendita con problemi tipici dei dati reali: righe duplicate, valori mancanti, date in formati diversi, campi testuali non uniformi, prezzi scritti con formati misti e quantità non valide.
+
+Lo script Python legge il file CSV grezzo, applica una pipeline di pulizia con `pandas` e genera:
+
+- un file CSV pulito;
+- un report testuale con le statistiche principali;
+- una struttura di progetto ordinata e riutilizzabile.
+
+L’obiettivo è trasformare un file dati disordinato in un dataset più coerente, leggibile e pronto per analisi, report o controlli operativi.
 
 ---
 
-## 3. Dataset usato
+## Obiettivo del progetto
+
+Il progetto mostra come automatizzare una pulizia dati di base su un file CSV.
+
+In particolare, il workflow permette di:
+
+- leggere un file CSV sporco;
+- individuare e rimuovere duplicati;
+- normalizzare campi testuali;
+- convertire date e valori numerici;
+- gestire valori mancanti o non validi;
+- calcolare una colonna derivata;
+- esportare un file pulito;
+- generare un report finale.
+
+Questo tipo di automazione può essere utile per piccoli business, e-commerce, professionisti o team che lavorano spesso con export CSV/Excel da gestionali, CRM, piattaforme e-commerce o strumenti interni.
+
+---
+
+## Dataset usato
 
 - **File di input:** `input/vendite_sporche.csv`
-- **Righe totali:** 32 (inclusi duplicati)
+- **Righe totali:** 32, inclusi duplicati
 - **Colonne:** 10
 
-| Colonna | Descrizione |
-| --- | --- |
-| `id_ordine` | Identificativo univoco dell'ordine |
-| `nome_cliente` | Nome e cognome del cliente |
-| `email` | Indirizzo email (alcuni mancanti) |
-| `data_ordine` | Data dell'ordine (formati misti) |
-| `prodotto` | Nome del prodotto acquistato |
-| `categoria` | Categoria merceologica |
-| `quantita` | Numero di pezzi ordinati |
-| `prezzo_unitario` | Prezzo per singolo pezzo |
-| `citta` | Città di consegna |
-| `metodo_pagamento` | Metodo di pagamento usato |
-
----
-
-## 4. Problemi presenti nei dati
-
-I problemi sono stati inseriti volutamente per simulare un dataset reale:
-
-- **Righe duplicate** — stessi ordini ripetuti più volte
-- **Email mancanti** — campo vuoto in alcune righe
-- **Date in formati diversi** — `2024-01-15`, `15/01/2024`, `15-01-2024`, `2024/01/15`
-- **Date non valide** — valori come `32/13/2024` o `data_sconosciuta`
-- **Città non uniformi** — maiuscolo, minuscolo, spazi extra (`TORINO`, `torino`, ` torino `)
-- **Prezzi con virgola decimale** — `22,50` invece di `22.50`
-- **Nomi clienti non uniformi** — `giulia bianchi`, `GIULIA BIANCHI`
-- **Categorie incoerenti** — `Sport`, `sport`, `SPORT`
-- **Metodi di pagamento incoerenti** — `paypal`, `PayPal`, `Paypal`
-- **Quantità non valide** — valori zero, vuoti o testo (`abc`)
-
----
-
-## 5. Operazioni di pulizia eseguite
-
-Lo script `script/pulisci_vendite.py` esegue nell'ordine:
-
-1. Lettura del CSV con tutti i campi come testo
-2. Conteggio righe iniziali
-3. Rimozione righe completamente duplicate
-4. Rimozione spazi extra da tutte le colonne testuali
-5. Uniformazione di `nome_cliente` e `citta` con iniziali maiuscole
-6. Standardizzazione di `categoria` tramite dizionario di mapping
-7. Standardizzazione di `metodo_pagamento` tramite funzione di normalizzazione
-8. Conversione di `data_ordine` in formato `YYYY-MM-DD` (date non riconosciute → valore mancante)
-9. Conversione di `prezzo_unitario` in numero decimale (gestione virgola europea)
-10. Conversione di `quantita` in numero intero (valori zero, negativi o non numerici → valore mancante)
-11. Calcolo colonna derivata `totale_riga = quantita × prezzo_unitario`
-12. Raccolta statistiche finali e scrittura del report
-
----
-
-## 6. Struttura delle cartelle
+### Colonne presenti
 
 ```text
-progetto_1_pulizia_csv/
-│
-├── input/
-│   └── vendite_sporche.csv       # Dataset originale con i dati sporchi
-│
-├── output/
-│   ├── vendite_pulite.csv        # Dataset pulito e pronto all'uso
-│   └── report_pulizia.txt        # Report testuale con le statistiche
-│
-├── script/
-│   └── pulisci_vendite.py        # Script Python di pulizia
-│
-├── README.md                     # Questo file
-└── requirements.txt              # Dipendenze Python
+id_ordine
+nome_cliente
+email
+data_ordine
+prodotto
+categoria
+quantita
+prezzo_unitario
+citta
+metodo_pagamento
+```
+
+### Significato delle colonne
+
+```text
+id_ordine          Identificativo dell'ordine
+nome_cliente       Nome e cognome del cliente
+email              Indirizzo email del cliente
+data_ordine        Data dell'ordine
+prodotto           Prodotto acquistato
+categoria          Categoria del prodotto
+quantita           Numero di pezzi ordinati
+prezzo_unitario    Prezzo unitario del prodotto
+citta              Città di consegna
+metodo_pagamento   Metodo di pagamento utilizzato
 ```
 
 ---
 
-## 7. Come installare le dipendenze
+## Problemi presenti nei dati
 
-Assicurati di avere Python installato, poi esegui:
+Il dataset contiene problemi inseriti volutamente per simulare un caso reale di data cleaning.
+
+Esempi di problemi gestiti:
+
+- righe duplicate;
+- email mancanti;
+- date in formati diversi;
+- date non valide, come `32/13/2024` o `data_sconosciuta`;
+- città scritte con maiuscole/minuscole incoerenti;
+- spazi extra nei campi testuali;
+- prezzi con virgola decimale europea, come `22,50`;
+- nomi clienti non uniformi;
+- categorie scritte in modo incoerente;
+- metodi di pagamento non normalizzati;
+- quantità vuote, pari a zero, negative o non numeriche.
+
+---
+
+## Pipeline di pulizia
+
+Lo script principale è:
+
+```text
+script/pulisci_vendite.py
+```
+
+La pipeline esegue queste operazioni:
+
+```text
+1. Lettura del file CSV come testo
+2. Conteggio delle righe iniziali
+3. Rimozione delle righe duplicate
+4. Pulizia degli spazi extra
+5. Normalizzazione dei nomi cliente
+6. Normalizzazione delle città
+7. Standardizzazione delle categorie
+8. Standardizzazione dei metodi di pagamento
+9. Conversione delle date in formato standard
+10. Gestione delle date non valide
+11. Conversione dei prezzi in valori numerici
+12. Conversione delle quantità in valori numerici validi
+13. Calcolo della colonna totale_riga
+14. Esportazione del CSV pulito
+15. Generazione del report finale
+```
+
+---
+
+## Workflow
+
+```text
+Messy CSV file
+      ↓
+Python/Pandas cleaning script
+      ↓
+Clean CSV output + TXT cleaning report
+```
+
+---
+
+## Struttura del progetto
+
+```text
+csv-data-cleaning-project/
+│
+├── input/
+│   └── vendite_sporche.csv
+│
+├── output/
+│   ├── vendite_pulite.csv
+│   └── report_pulizia.txt
+│
+├── script/
+│   └── pulisci_vendite.py
+│
+├── README.md
+├── requirements.txt
+├── descrizione_servizio_freelance.md
+└── fiverr_gig_english.md
+```
+
+---
+
+## Installazione
+
+Assicurati di avere Python installato.
+
+Installa le dipendenze con:
 
 ```bash
 pip install -r requirements.txt
 ```
 
-La sola dipendenza esterna è `pandas`.
+La dipendenza principale è:
+
+```text
+pandas
+```
 
 ---
 
-## 8. Come eseguire lo script
+## Esecuzione
 
-Apri il terminale, entra nella cartella del progetto ed esegui lo script:
+Esegui lo script dalla cartella principale del progetto:
 
 ```bash
-cd progetto_1_pulizia_csv
 python script/pulisci_vendite.py
 ```
 
-> Lo script usa percorsi relativi: va eseguito **dalla cartella** `progetto_1_pulizia_csv/`,
-> non dalla cartella superiore.
-
-La cartella `output/` viene creata automaticamente se non esiste.
+Importante: lo script usa percorsi relativi, quindi va eseguito dalla root del repository, non dalla cartella `script/`.
 
 ---
 
-## 9. Output generati
+## Output generati
 
-### `output/vendite_pulite.csv`
+### File pulito
 
-Dataset ripulito con:
+```text
+output/vendite_pulite.csv
+```
 
-- nessun duplicato
-- colonne testuali uniformate
-- date in formato standard `YYYY-MM-DD`
-- prezzi come numeri decimali
-- quantità come numeri interi
-- colonna aggiuntiva `totale_riga`
+Il file pulito contiene:
 
-### `output/report_pulizia.txt`
-
-Report testuale con:
-
-- numero di righe nel file originale
-- numero di duplicati rimossi
-- numero di righe nel file pulito
-- numero di email mancanti
-- numero di date non valide
-- numero di righe con `totale_riga` non calcolabile
-- totale vendite complessivo in euro
+- duplicati rimossi;
+- campi testuali normalizzati;
+- date convertite in formato standard;
+- prezzi convertiti in numeri decimali;
+- quantità convertite in numeri validi;
+- colonna derivata `totale_riga`.
 
 ---
 
-## 10. Risultati del report
+### Report di pulizia
 
-Esempio di output ottenuto eseguendo lo script sul dataset fornito:
+```text
+output/report_pulizia.txt
+```
+
+Il report contiene:
+
+- numero di righe nel file originale;
+- numero di duplicati rimossi;
+- numero di righe nel file pulito;
+- numero di email mancanti;
+- numero di date non valide;
+- numero di righe con totale non calcolabile;
+- totale vendite calcolato.
+
+---
+
+## Esempio di report
 
 ```text
 ========================================
@@ -183,28 +257,111 @@ RISULTATO
 
 ---
 
-## 11. Competenze dimostrate
+## Funzionalità principali
 
-| Area | Dettaglio |
-| --- | --- |
-| **Python base** | Funzioni, cicli, condizioni, gestione file |
-| **pandas** | Lettura CSV, pulizia colonne, apply, mapping, conversioni di tipo |
-| **Data cleaning** | Gestione duplicati, valori mancanti, formati inconsistenti |
-| **Gestione CSV** | Parsing robusto, gestione separatori e virgola decimale europea |
-| **Report automatico** | Generazione di un file di testo con statistiche a fine elaborazione |
-| **Organizzazione progetto** | Struttura cartelle input/output/script, percorsi relativi, requirements |
-
----
-
-## 12. Possibili miglioramenti futuri
-
-- Aggiungere un'interfaccia a riga di comando per passare file di input diversi
-- Esportare il report anche in formato `.json` o `.html`
-- Aggiungere grafici con `matplotlib` o `seaborn` per visualizzare i dati puliti
-- Gestire file di grandi dimensioni con lettura a blocchi (`chunksize`)
-- Integrare test automatici con `pytest` per verificare ogni fase della pulizia
-- Sostituire il mapping manuale delle categorie con un algoritmo di fuzzy matching
+- Lettura file CSV con pandas
+- Rimozione duplicati
+- Pulizia spazi extra
+- Normalizzazione testo
+- Standardizzazione categorie
+- Standardizzazione metodi di pagamento
+- Parsing date
+- Gestione date non valide
+- Conversione prezzi con virgola europea
+- Conversione quantità
+- Calcolo `totale_riga`
+- Esportazione CSV pulito
+- Generazione report TXT
 
 ---
 
-Progetto realizzato come parte di un portfolio di data analysis — ITS Big Data Analyst
+## Tecnologie usate
+
+```text
+Python
+pandas
+CSV
+VS Code
+```
+
+---
+
+## Competenze dimostrate
+
+Questo progetto dimostra competenze pratiche in:
+
+- Python data processing;
+- data cleaning con pandas;
+- gestione file CSV;
+- normalizzazione di campi testuali;
+- parsing di date;
+- conversione numerica;
+- gestione valori mancanti;
+- generazione di report automatici;
+- organizzazione di un progetto Python;
+- creazione di workflow ripetibili per dati sporchi.
+
+---
+
+## Casi d'uso reali
+
+Un progetto di questo tipo può essere utile per:
+
+- pulire export da e-commerce;
+- sistemare liste clienti;
+- preparare CSV per analisi;
+- rimuovere duplicati da dataset operativi;
+- controllare dati prima dell’importazione in un gestionale;
+- preparare report interni;
+- automatizzare controlli ripetitivi su file Excel/CSV.
+
+---
+
+## Possibili miglioramenti futuri
+
+- Aggiungere parametri da riga di comando;
+- supportare file Excel `.xlsx`;
+- esportare report in JSON o HTML;
+- aggiungere grafici riepilogativi;
+- gestire file più grandi con lettura a blocchi;
+- aggiungere test automatici con `pytest`;
+- usare fuzzy matching per categorie scritte in modo simile;
+- creare una versione più configurabile per più tipi di dataset.
+
+---
+
+## Freelance Service
+
+This project is an example of the type of Excel/CSV data cleaning work I can provide as a freelance service.
+
+I can help with:
+
+- messy Excel or CSV files;
+- duplicate removal;
+- inconsistent formatting;
+- missing values;
+- date and number conversion;
+- simple cleaning reports.
+
+Fiverr:
+
+```text
+https://www.fiverr.com/s/2K3r6gk
+```
+
+LinkedIn:
+
+```text
+www.linkedin.com/in/tommaso-virgilio-52383b410
+
+```
+
+---
+
+## Status
+
+Portfolio project completed and available as a working example.
+
+---
+
+Autore: Tommaso Data — progetto portfolio / template freelance.
